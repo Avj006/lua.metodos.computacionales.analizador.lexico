@@ -2,7 +2,7 @@ local rex = require("rex_pcre") -- Cargar la biblioteca PCRE para expresiones re
 local utf8 = require("utf8")
 
 local colores = { 
-    "yellow", -- Comentarios
+    "#FAED27", -- Comentarios
     "pink", -- Strings
     "blue", -- Condicionales
     "red", -- Loops
@@ -58,7 +58,7 @@ if salida then
     <meta charset="UTF-8">
     <title>Resultado</title>
     <style>
-        body { background-color: #1e1e1e; }
+        body { background-color: #FAFAFA; }
         pre  { font-family: monospace; font-size: 14px; }
     </style>
 </head>

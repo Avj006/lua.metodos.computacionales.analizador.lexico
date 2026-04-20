@@ -1,25 +1,74 @@
-<!DOCTYPE html>
+        <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
-    <title>Highlighter</title>
+    <title>Resultado</title>
     <style>
-        body {
-            background-color: #1e1e1e;
-        }
-
-        pre {
-            font-family: monospace;
-            font-size: 14px;
-        }
+        body { background-color: #FAFAFA; }
+        pre  { font-family: monospace; font-size: 14px; }
     </style>
 </head>
-
 <body>
-    <pre> <!-- Para mantener la identacion -->
-    
-</pre>
-</body>
+<pre>
+<span style="color:#FAED27">"""
+1. comentarios YA
+2. loops (while, for) YA
+3. booleanos YA
+4. variables YA
+5. condicionales (if, elif, else) YA
+6. funciones (def) YA
+7. strings YA
+"""</span>
 
+<span style="color:#FAED27">#Funcion para ver si un número es par</span>
+
+<span style="color:purple">def</span> esPar(<span style="color:green">n</span>):
+    return <span style="color:green">n</span>%2==0
+
+<span style="color:purple">def</span> sumatoria(<span style="color:green">rep</span>, <span style="color:green">sum</span>):
+    <span style="color:red">for</span> <span style="color:green">x</span> in range(0, <span style="color:green">rep</span>):
+                    <span style="color:green">num</span> = int(input(<span style="color:pink">"Dame un número entero para sumar: "</span>))
+                    <span style="color:green">sum</span>+=<span style="color:green">num</span>
+    return <span style="color:green">sum</span>
+
+<span style="color:#FAED27">'''
+    RETURN:
+        • true = par
+        • false = impar
+'''</span>
+
+<span style="color:purple">def</span> menu():
+    print(<span style="color:pink">"---------------------MENÚ---------------------"</span>)
+    <span style="color:green">accion</span> = int(input(<span style="color:pink">"Elige entre estas opciones del menú:\n"</span>
+                       <span style="color:pink">"1. Ver si un número entero es par\n"</span>
+                       <span style="color:pink">"2. Sumar x cantidad de números enteros\n"</span>
+                       <span style="color:pink">"3. Salir\n----------------------------------------------\n"</span>))
+    return <span style="color:green">accion</span>
+
+<span style="color:red">while</span> <span style="color:orange">True</span>:
+    <span style="color:green">accion</span> = menu()
+
+    match <span style="color:green">accion</span>:
+        case 1:
+            <span style="color:green">num</span> = int(input(<span style="color:pink">"\nDame un número entero para ver si es par: "</span>))
+            <span style="color:green">resp_esPar</span> = esPar(<span style="color:green">num</span>)
+
+            <span style="color:blue">if</span> <span style="color:green">resp_esPar</span> == <span style="color:orange">True</span>:
+                print(<span style="color:green">f</span><span style="color:pink">"\n{num} es par.\n"</span>)
+
+            <span style="color:blue">elif</span> <span style="color:green">resp_esPar</span> == <span style="color:orange">False</span>:
+                print(<span style="color:green">f</span><span style="color:pink">"\n{num} es impar.\n"</span>)
+            <span style="color:blue">else</span>:
+                print(<span style="color:pink">"\nHubo un error, intenta más tarde.\n3"</span>)
+
+        case 2:
+            <span style="color:green">cantidadDeNumerosASumar</span> = int(input(<span style="color:pink">"\n¿Cuántos números enteros quieres sumar? "</span>))
+            <span style="color:green">suma</span> = 0
+            <span style="color:green">resp</span> = sumatoria(<span style="color:green">cantidadDeNumerosASumar</span>, <span style="color:green">suma</span>)
+            print(<span style="color:green">f</span><span style="color:pink">'\nLa suma es: {resp}\n'</span>)
+
+        case 3:
+            break</pre>
+</body>
 </html>
+    
