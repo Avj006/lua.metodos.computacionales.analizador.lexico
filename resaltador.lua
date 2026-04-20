@@ -12,7 +12,8 @@ local colores = {
 }
 
 -- Definir el patrón de expresión regular para resaltar|
-local patron = "(?m)((?:\"\"\")[\\s\\S]*?(?:\"\"\")|(?:''')[\\s\\S]*?(?:''')|^#.*$)|('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")|(\\b(?:if|elif|else)\\b)|(\\b(?:while|for)\\b)|(\\bdef\\b)|(\\b(?:True|False)\\b)|((?!(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|match|case|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b)[a-zA-Z_][a-zA-Z0-9_]*\\b(?!\\s*\\())"
+local patron = "(?m)((?:\"\"\")[\\s\\S]*?(?:\"\"\")|(?:''')[\\s\\S]*?(?:''')|^#.*$)|('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")|(\\b(?:if|elif|else)\\b)|(\\b(?:while|for)\\b)|(\\bdef\\b)|(\\b(?:True|False)\\b)|((?!(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|match|case|nonlocal|not|or|pass|raise|return|try|while|with|yield)\\b)\\b[a-zA-Z_][a-zA-Z0-9_]*\\b(?!\\s*\\())"
+
 -- 1. Comentarios multilinea y comentarios una sola línea: ((?:\"\"\")[\\s\\S]*?(?:\"\"\")|(?:''')[\\s\\S]*?(?:''')|(?m)^#.*$)
 -- 2. Strings: ('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")
 -- 3. Condicionales: (\\b(?:if|elif|else)\\b)
@@ -47,3 +48,28 @@ local resultado = rex.gsub(contenido, patron, aplicarRegex)
 
 print(resultado)
 
+local salida = io.open("output.html", "w")
+
+if salida then
+    salida:write([[
+        <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+    <style>
+        body { background-color: #1e1e1e; }
+        pre  { font-family: monospace; font-size: 14px; }
+    </style>
+</head>
+<body>
+<pre>
+]] .. resultado .. [[
+</pre>
+</body>
+</html>
+    ]])
+    salida:close()
+else
+    print("Error")
+end
